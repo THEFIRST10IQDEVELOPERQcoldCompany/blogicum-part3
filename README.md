@@ -1,11 +1,26 @@
-# Блогикум. Часть 3. Формы
+# Блогикум. Часть 3. Формы в Django
 
-В `blogicum/` находится готовая вторая часть Блогикума: модели, миграции, админ-зона, ORM-запросы, страницы публикаций и категорий. Она проверена автотестами второй части на Python 3.12.
+Учебный проект Яндекс Практикума. Пользователи ведут блоги, добавляют
+фотографии к постам, планируют публикации и оставляют комментарии.
 
-Предыдущие модули проходить и переносить свой проект не требуется. В текущем задании предстоит добавить формы, регистрацию, профили, комментарии, изображения, пагинацию и страницы ошибок. Новые шаблоны находятся в `templates/`.
+## Запуск
 
-Используйте Python 3.12 и зависимости из `requirements.txt` (Django 5.1.1). Создайте окружение: `python3.12 -m venv venv` на macOS/Linux или `py -3.12 -m venv venv` на Windows. После активации проверьте `python --version` и выполните `python -m pip install -r requirements.txt`.
+В корне проекта создайте и активируйте виртуальное окружение на Python 3.12.
 
-Перед запуском выполните `python blogicum/manage.py migrate`. При желании загрузите фикстуры: `python blogicum/manage.py loaddata db.json`. Запуск проекта: `python blogicum/manage.py runserver`.
+- Windows (PowerShell) — `py -3.12 -m venv venv`, затем `.\venv\Scripts\Activate.ps1`.
+- Linux и macOS — `python3.12 -m venv venv`, затем `source venv/bin/activate`.
 
-Команда `python -m pytest` запускает тесты третьей части; они должны пройти после выполнения текущего задания.
+```sh
+python -m pip install -r requirements.txt
+python blogicum/manage.py migrate
+python blogicum/manage.py runserver
+```
+
+Откройте [http://127.0.0.1:8000/](http://127.0.0.1:8000/).
+
+## Проверка
+
+```sh
+python -m pytest
+python -m flake8
+```
