@@ -29,18 +29,14 @@ def visible_posts(user):
     return Post.objects.filter(condition)
 
 
-def post_list(posts):
-    return (
+def paginate(request, posts):
+    posts = (
         posts.select_related('author', 'category', 'location')
         .annotate(comment_count=Count('comments'))
         .order_by('-pub_date', '-pk')
     )
-
-
-def paginate(request, posts):
-    return Paginator(post_list(posts), POSTS_BY_PAGE).get_page(
-        request.GET.get('page')
-    )
+    paginator = Paginator(posts, POSTS_BY_PAGE)
+    return paginator.get_page(request.GET.get('page'))
 
 
 def index(request):
